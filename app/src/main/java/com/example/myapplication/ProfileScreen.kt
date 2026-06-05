@@ -10,6 +10,7 @@ import androidx.compose.material3.windowsizeclass.WindowWidthSizeClass
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Devices
 import androidx.compose.ui.tooling.preview.Preview
@@ -124,6 +125,7 @@ private fun ProfileWide(
                     text = "Publicaciones",
                     fontSize = 20.sp,
                     fontWeight = FontWeight.Bold,
+                    fontFamily = FontFamily.SansSerif,
                     modifier = Modifier.padding(bottom = 8.dp)
                 )
             }
@@ -149,12 +151,18 @@ private fun ProfileHeader(
             UserAvatar(size = avatarSize)
             Spacer(modifier = Modifier.height(12.dp))
         }
-        Text(text = profile.name, fontSize = 24.sp, fontWeight = FontWeight.Bold)
+        Text(
+            text = profile.name,
+            fontSize = 24.sp,
+            fontWeight = FontWeight.Bold,
+            fontFamily = FontFamily.SansSerif
+        )
         Spacer(modifier = Modifier.height(4.dp))
         Text(
             text = profile.handle,
             fontSize = 14.sp,
-            color = MaterialTheme.colorScheme.onSurfaceVariant
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            fontFamily = FontFamily.SansSerif
         )
     }
 }
