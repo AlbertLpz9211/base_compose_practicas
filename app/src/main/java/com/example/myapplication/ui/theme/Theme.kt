@@ -19,10 +19,16 @@ private val DarkColorScheme = darkColorScheme(
 )
 
 private val LightColorScheme = lightColorScheme(
-    primary = Purple40,
-    secondary = PurpleGrey40,
-    tertiary = Pink40
+    primary = Color(0xFF00875A),
+    secondary = Color(0xFF5E6C84),
+    tertiary = Color(0xFF00875A),
 
+    background = Color(0xBE7FD5E1),
+    surface = Color(0xFFFFFFFF),
+
+    onBackground = Color(0xFF172B4D),
+    onSurface = Color(0xFF172B4D)
+)
     /* Other default colors to override
     background = Color(0xFFFFFBFE),
     surface = Color(0xFFFFFBFE),
@@ -32,7 +38,7 @@ private val LightColorScheme = lightColorScheme(
     onBackground = Color(0xFF1C1B1F),
     onSurface = Color(0xFF1C1B1F),
     */
-)
+
 
 @Composable
 fun MyApplicationTheme(

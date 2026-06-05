@@ -15,6 +15,20 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.myapplication.ui.theme.MyApplicationTheme
 
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.Spring
+import androidx.compose.foundation.clickable
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
+
+import androidx.compose.runtime.LaunchedEffect
+import kotlinx.coroutines.delay
+
 @Composable
 fun UserAvatar(
     size: Int = 96,
@@ -28,7 +42,7 @@ fun UserAvatar(
         contentAlignment = Alignment.Center
     ) {
         Text(
-            text = "MG",
+            text = "AC",
             fontSize = (size / 4).sp,
             fontWeight = FontWeight.Bold,
             color = MaterialTheme.colorScheme.primary
@@ -81,11 +95,36 @@ fun PostCard(
     post: Post,
     modifier: Modifier = Modifier
 ) {
+
+    var isLiked by remember { mutableStateOf(false) }
+    var isAnimating by remember { mutableStateOf(false) }
+
+
+    if (isAnimating) {
+        LaunchedEffect(Unit) {
+            delay(200)
+            isAnimating = false
+        }
+    }
+
+
+    val scale by animateFloatAsState(
+        targetValue = if (isAnimating) { 1.4f } else { 1.0f },
+        animationSpec = spring(
+            dampingRatio = Spring.DampingRatioMediumBouncy,
+            stiffness = Spring.StiffnessMedium
+        ),
+        label = "LikePopAnimation"
+    )
+
+    //Contador
+    val currentLikes = if (isLiked) post.likes + 1 else post.likes
+
     Card(
         modifier = modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(12.dp),
+        shape = RoundedCornerShape(24.dp),
         colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceVariant
+            containerColor = MaterialTheme.colorScheme.surface
         )
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
@@ -95,14 +134,27 @@ fun PostCard(
                 lineHeight = 20.sp
             )
             Spacer(modifier = Modifier.height(8.dp))
+
             Text(
-                text = "${post.likes} me gusta",
+                text = if (isLiked) "❤ $currentLikes me gusta" else " $currentLikes me gusta",
                 fontSize = 12.sp,
-                color = MaterialTheme.colorScheme.primary
+                color = if (isLiked) Color(0xFFFF007F) else MaterialTheme.colorScheme.primary,
+                modifier = Modifier
+                    .graphicsLayer(
+                        scaleX = scale,
+                        scaleY = scale
+                    )
+                    .clickable {
+
+                        isLiked = !isLiked
+                        isAnimating = true
+                    }
             )
         }
     }
 }
+
+
 
 @Preview(name = "Avatar — 96dp (compact)")
 @Composable

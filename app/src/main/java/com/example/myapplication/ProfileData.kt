@@ -16,11 +16,11 @@ data class Post(
 
 object ProfileSampleData {
     val user = UserProfile(
-        name = "María González",
-        handle = "@mariag_dev",
-        postsCount = 128,
-        followersCount = 3_420,
-        followingCount = 215
+        name = "Alondra Correa",
+        handle = "@Ali_dhan",
+        postsCount = 43,
+        followersCount = 3_700,
+        followingCount = 32
     )
 
     val posts = (1..20).map { index ->
