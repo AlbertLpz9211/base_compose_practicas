@@ -45,20 +45,24 @@ private fun ProfileCompact(
     profile: UserProfile,
     posts: List<Post>
 ) {
+    Surface(
+        modifier = Modifier.fillMaxSize(),
+        color = MaterialTheme.colorScheme.background
+    ){
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(
             top = 16.dp,
-            start = 16.dp,
-            end = 16.dp,
+            start = 20.dp,
+            end = 20.dp,
             bottom = 32.dp
         ),
-        verticalArrangement = Arrangement.spacedBy(12.dp)
+        verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         item {
             ProfileHeader(
                 profile = profile,
-                avatarSize = 96,
+                avatarSize = 100,
                 modifier = Modifier.fillMaxWidth()
             )
         }
@@ -69,10 +73,21 @@ private fun ProfileCompact(
             Spacer(modifier = Modifier.height(4.dp))
             HorizontalDivider()
         }
+        item {
+            Spacer(modifier = Modifier.height(8.dp))
+            Text(
+                text = "Publicaciones",
+                fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace,
+                fontSize = 24.sp,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.primary
+            )
+        }
 
         items(posts, key = { it.id }) { post ->
             PostCard(post = post)
         }
+      }
     }
 }
 
